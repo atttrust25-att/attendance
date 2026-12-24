@@ -241,6 +241,7 @@
     .card-icon-teal { background: linear-gradient(145deg, #CCFBF1, #F0FDFA); border-color: rgba(13,148,136,0.25); color: var(--teal); }
     .remote-card { border-top: 3px solid var(--blue-500); background: linear-gradient(180deg, rgba(240,249,255,0.96) 0%, rgba(255,255,255,0.95) 95px); }
     .remote-intro { font-size: 12.2px; color: var(--muted); line-height: 1.5; margin-bottom: 12px; }
+
     /* Shift Progress & Optional Reason Pop-up */
     .shift-meter { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 10px 12px; margin-bottom: 14px; }
     .shift-meter-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 11.5px; font-weight: 600; color: var(--text-secondary); margin-bottom: 6px; }
@@ -367,6 +368,29 @@
     .custom-pos-tag { display: inline-flex; align-items: center; gap: 5px; background: #FFF; border: 1px solid var(--border-strong); border-radius: 999px; padding: 3px 9px; font-size: 11px; font-weight: 600; color: var(--text-secondary); }
     .custom-pos-del { background: transparent; color: var(--red-text); padding: 0 2px; font-size: 13px; line-height: 1; border-radius: 50%; box-shadow: none; }
 
+    /* Admin Bulk CSV User Import Box & Preview Modal */
+    .csv-import-box { background: linear-gradient(160deg, #EDF7FE 0%, #FFFFFF 100%); border: 1.5px dashed rgba(2,132,199,0.38); border-radius: var(--radius-md); padding: 13px; margin-bottom: 14px; }
+    .csv-import-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
+    .csv-import-title { font-size: 12.5px; font-weight: 700; color: var(--navy); display: inline-flex; align-items: center; gap: 6px; }
+    .csv-import-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 9px; }
+    .csv-preview-summary { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+    .csv-sum-tile { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 9px 8px; text-align: center; }
+    .csv-sum-num { font-size: 19px; font-weight: 800; color: var(--navy); line-height: 1.1; }
+    .csv-sum-num.num-add { color: var(--green-text); }
+    .csv-sum-num.num-upd { color: var(--blue-700); }
+    .csv-sum-num.num-skip { color: var(--amber-text); }
+    .csv-sum-lbl { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); margin-top: 3px; }
+    .csv-preview-opt { display: flex; align-items: center; gap: 8px; background: var(--blue-50); border: 1px solid rgba(2,132,199,0.2); border-radius: 10px; padding: 9px 11px; margin-bottom: 12px; font-size: 12px; color: var(--text-secondary); cursor: pointer; }
+    .csv-preview-opt input[type="checkbox"] { width: 16px; height: 16px; margin: 0; accent-color: var(--blue-600); flex-shrink: 0; cursor: pointer; }
+    .csv-table-wrap { border: 1px solid var(--border); border-radius: 12px; overflow: auto; max-height: 290px; background: #FFF; }
+    .csv-table { width: 100%; border-collapse: collapse; font-size: 12px; min-width: 520px; }
+    .csv-table th { position: sticky; top: 0; background: var(--blue-50); color: var(--blue-700); font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); z-index: 1; }
+    .csv-table td { padding: 8px 10px; border-bottom: 1px solid #EEF3F8; vertical-align: top; color: var(--text); }
+    .csv-table tr:last-child td { border-bottom: none; }
+    .csv-note-small { font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .csv-warn-note { font-size: 11px; color: var(--amber-text); margin-top: 2px; font-weight: 600; }
+    .csv-err-note { font-size: 11px; color: var(--red-text); margin-top: 2px; font-weight: 600; }
+
     /* History & Holidays */
     .filter-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
     .filter-pills { display: flex; gap: 6px; flex-wrap: wrap; }
@@ -457,7 +481,7 @@
     .modal-info-lbl { font-size: 10.5px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
     .modal-info-val { font-size: 13px; font-weight: 700; color: var(--navy); margin-top: 3px; word-break: break-word; }
     .modal-section-title { font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--blue-700); margin: 12px 0 8px; }
-    .modal-footer { padding: 12px 20px 18px; display: flex; justify-content: flex-end; gap: 8px; border-top: 1px solid var(--border); }
+    .modal-footer { padding: 12px 20px 18px; display: flex; justify-content: flex-end; gap: 8px; border-top: 1px solid var(--border); flex-wrap: wrap; }
 
     /* Lists & Forms */
     .list-item { border-bottom: 1px solid #E6EEF6; padding: 11px 0; font-size: 13px; }
@@ -1205,8 +1229,26 @@
                 </span>
                 <button class="btn-secondary btn-sm" onclick="syncNow(true)">Refresh</button>
               </h2>
-              <div class="muted" style="margin-bottom:10px;">Create accounts, manage custom positions, edit permissions, reset passwords, or remove resigned users. Synced across all Admin portals.</div>
-              <div id="userList" style="margin-bottom:10px;"></div>
+              <div class="muted" style="margin-bottom:10px;">Create accounts, bulk import users via CSV, manage custom positions, edit permissions, reset passwords, or remove resigned users. Synced across all Admin portals.</div>
+              <div id="userList" style="margin-bottom:12px;"></div>
+
+              <!-- ADMIN ONLY: BULK IMPORT USERS CSV -->
+              <div class="csv-import-box" id="csvImportBox">
+                <div class="csv-import-head">
+                  <span class="csv-import-title">
+                    <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                    Bulk Import Users (CSV)
+                  </span>
+                  <span class="status-pill pill-leave" style="font-size:10px;padding:2px 8px;">Admin Only</span>
+                </div>
+                <div class="muted" style="font-size:11.5px;">Columns: <strong>name</strong>, <strong>username</strong>, <strong>password</strong>, role, position, nrc, birthdate, startDate, endDate. New positions auto-add to the list.</div>
+                <input type="file" id="importUsersCsvInput" class="file-input-hidden" accept=".csv,text/csv" onchange="handleImportUsersCsvFile(event)" />
+                <div class="csv-import-actions">
+                  <button type="button" class="btn-secondary btn-sm" onclick="downloadUsersCsvTemplate()">CSV Template</button>
+                  <button type="button" class="btn-in btn-sm" id="btnOpenImportUsersCsv" onclick="triggerImportUsersCsv()">Import Users CSV</button>
+                </div>
+              </div>
+
               <hr class="divider-line" />
               <h2 style="margin-bottom:10px;">Add New Account</h2>
 
@@ -1448,6 +1490,60 @@
     </div>
   </div>
 
+  <!-- BULK CSV USER IMPORT PREVIEW MODAL (ADMIN ONLY) -->
+  <div class="modal-backdrop" id="csvImportModal" onclick="if(event.target===this) closeCsvImportModal()">
+    <div class="modal-dialog" style="max-width:680px;" role="dialog" aria-modal="true" aria-labelledby="csvImportModalTitle">
+      <div class="modal-header">
+        <div class="modal-title" id="csvImportModalTitle">
+          <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          Preview CSV User Import
+        </div>
+        <button type="button" class="modal-close" aria-label="Close" onclick="closeCsvImportModal()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="muted" style="margin-bottom:10px;">File: <strong id="csvImportFileLabel" style="color:var(--navy);"></strong></div>
+        <div id="csvImportError" class="login-err"></div>
+        <div class="csv-preview-summary">
+          <div class="csv-sum-tile">
+            <div class="csv-sum-num num-add" id="csvSumNew">0</div>
+            <div class="csv-sum-lbl">New Users</div>
+          </div>
+          <div class="csv-sum-tile">
+            <div class="csv-sum-num num-upd" id="csvSumUpdate">0</div>
+            <div class="csv-sum-lbl" id="csvSumUpdateLbl">Existing</div>
+          </div>
+          <div class="csv-sum-tile">
+            <div class="csv-sum-num num-skip" id="csvSumInvalid">0</div>
+            <div class="csv-sum-lbl">Skipped / Invalid</div>
+          </div>
+        </div>
+        <label class="csv-preview-opt" for="csvUpdateExistingToggle">
+          <input type="checkbox" id="csvUpdateExistingToggle" onchange="renderCsvImportPreview()" />
+          <span>Update existing matching usernames (never alters your own active Admin account's role or password)</span>
+        </label>
+        <div class="muted" id="csvNewPositionsHint" style="display:none;margin-bottom:10px;background:#EDF7FE;border:1px solid #BBDDF2;border-radius:9px;padding:7px 10px;color:var(--blue-700);"></div>
+        <div class="csv-table-wrap">
+          <table class="csv-table">
+            <thead>
+              <tr>
+                <th style="width:46px;">Row</th>
+                <th>User</th>
+                <th>Role / Position</th>
+                <th>Password</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="csvPreviewTbody"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-secondary" onclick="closeCsvImportModal()">Cancel</button>
+        <button type="button" class="btn-in" id="btnConfirmCsvImport" onclick="confirmImportUsersCsv()">Import Users</button>
+      </div>
+    </div>
+  </div>
+
   <div class="toast" id="toast"></div>
 
   <script src="./config.js"></script>
@@ -1504,6 +1600,8 @@
     let activeStaffModalUser = '';
     let activeResetPwUser = '';
     let activeReasonMode = ''; // 'late' | 'early'
+    let pendingCsvImportRows = [];
+    let pendingCsvImportFile = '';
     let syncQueue = Promise.resolve();
     let autoSyncTimer = null;
     let lastSyncDoneAt = 0;
@@ -1974,9 +2072,10 @@
         markMilestoneDismissed(activeAnnivKey);
       }
       if (byId('annivCelebrationModal')) byId('annivCelebrationModal').classList.remove('open');
-      const otherOpen = ['staffInfoModal', 'resetPwModal'].some(id => byId(id) && byId(id).classList.contains('open'));
+      const otherOpen = ['staffInfoModal', 'resetPwModal', 'csvImportModal'].some(id => byId(id) && byId(id).classList.contains('open'));
       if (!otherOpen) document.body.classList.remove('modal-open');
     }
+
     function setSyncIndicator(text, mode) {
       if (byId('syncStatusText')) byId('syncStatusText').textContent = text;
       if (byId('topbarSyncText')) byId('topbarSyncText').textContent = text;
@@ -2048,9 +2147,9 @@
           updatedAt: 0
         },
         users: [
-          { username: 'admin', password: 'admin123', name: 'Administrator', role: 'Admin', position: '', nrc: '', birthdate: '', startDate: '', endDate: '', photo: '', createdAt: 0, profileUpdatedAt: 0, passwordUpdatedAt: 0, roleUpdatedAt: 0 },
-          { username: 'manager', password: 'manager123', name: 'Line Manager', role: 'Line Manager', position: '', nrc: '', birthdate: '', startDate: '', endDate: '', photo: '', createdAt: 0, profileUpdatedAt: 0, passwordUpdatedAt: 0, roleUpdatedAt: 0 },
-          { username: 'staff', password: 'staff123', name: 'Staff Member', role: 'Staff', position: '', nrc: '', birthdate: '', startDate: '', endDate: '', photo: '', createdAt: 0, profileUpdatedAt: 0, passwordUpdatedAt: 0, roleUpdatedAt: 0 }
+          { username: 'admin', password: 'admin123', name: 'Administrator', role: 'Admin', position: '', nrc: '', birthdate: '', startDate: '', endDate: '', photo: '', createdAt: 0, profileUpdatedAt: 0, passwordUpdatedAt: 0, passUpdatedAt: 0, roleUpdatedAt: 0 },
+          { username: 'manager', password: 'manager123', name: 'Line Manager', role: 'Line Manager', position: '', nrc: '', birthdate: '', startDate: '', endDate: '', photo: '', createdAt: 0, profileUpdatedAt: 0, passwordUpdatedAt: 0, passUpdatedAt: 0, roleUpdatedAt: 0 },
+          { username: 'staff', password: 'staff123', name: 'Staff Member', role: 'Staff', position: '', nrc: '', birthdate: '', startDate: '', endDate: '', photo: '', createdAt: 0, profileUpdatedAt: 0, passwordUpdatedAt: 0, passUpdatedAt: 0, roleUpdatedAt: 0 }
         ],
         deletedUsers: [],
         deletedUserTimes: {},
@@ -2128,7 +2227,6 @@
       absorbList(remoteSettings);
       absorbList(localSettings);
 
-      // Also keep any position actively assigned to a user account so every Admin dropdown stays in sync
       (mergedUsers || []).forEach(u => {
         const pos = u && typeof u.position === 'string' ? u.position.trim() : '';
         const nk = normPosKey(pos);
@@ -2172,7 +2270,6 @@
         ? Object.assign({}, base.settings, lSet, rSet)
         : Object.assign({}, base.settings, rSet, lSet);
 
-      // Track deletion timestamps accurately so newly created or re-created accounts are never wiped by stale caches
       const deletedTimes = {};
       const addDel = (arr, timesObj) => {
         if (timesObj && typeof timesObj === 'object') {
@@ -2203,10 +2300,10 @@
         const res = Object.assign({}, a, b);
         res.createdAt = Math.max(Number(a.createdAt || 0), Number(b.createdAt || 0));
 
-        const aPwTs = Number(a.passwordUpdatedAt || 0);
-        const bPwTs = Number(b.passwordUpdatedAt || 0);
-        if (bPwTs > aPwTs) { res.password = b.password; res.passwordUpdatedAt = bPwTs; }
-        else { res.password = a.password; res.passwordUpdatedAt = aPwTs; }
+        const aPwTs = Math.max(Number(a.passwordUpdatedAt || 0), Number(a.passUpdatedAt || 0));
+        const bPwTs = Math.max(Number(b.passwordUpdatedAt || 0), Number(b.passUpdatedAt || 0));
+        if (bPwTs > aPwTs) { res.password = b.password; res.passwordUpdatedAt = bPwTs; res.passUpdatedAt = bPwTs; }
+        else { res.password = a.password; res.passwordUpdatedAt = aPwTs; res.passUpdatedAt = aPwTs; }
 
         const aRoleTs = Number(a.roleUpdatedAt || 0);
         const bRoleTs = Number(b.roleUpdatedAt || 0);
@@ -2234,10 +2331,10 @@
             Number(u.createdAt || 0),
             Number(u.profileUpdatedAt || 0),
             Number(u.passwordUpdatedAt || 0),
+            Number(u.passUpdatedAt || 0),
             Number(u.roleUpdatedAt || 0)
           );
           const isExplicitlyAliveInSource = !sourceDeleted.has(k);
-          // Keep user if never deleted, OR created/re-created after deletion, OR alive with timestamp against a legacy untimestamped delete
           const keep = !delTs || userTs > delTs || (delTs === 1 && userTs > 1 && isExplicitlyAliveInSource);
           if (keep) {
             if (delTs && (userTs > delTs || (delTs === 1 && userTs > 1 && isExplicitlyAliveInSource))) {
@@ -2470,8 +2567,10 @@
         errEl.style.display = 'block';
         return;
       }
+      const nowTs = Date.now();
       state.users[idx].password = nextPass;
-      state.users[idx].passwordUpdatedAt = Date.now();
+      state.users[idx].passwordUpdatedAt = nowTs;
+      state.users[idx].passUpdatedAt = nowTs;
       saveState(state);
       await syncNow(false);
       byId('fpUser').value = ''; byId('fpName').value = ''; byId('fpNewPass').value = '';
@@ -2509,6 +2608,7 @@
       closeAnniversaryModal(false);
       closeStaffInfoModal();
       closeResetPwModal();
+      closeCsvImportModal();
       profileDirty = false; pendingPhotoData = ''; celebratedKey = ''; activeAnnivKey = '';
       historyFilter = 'all'; historySearch = '';
       if (byId('historySearch')) byId('historySearch').value = '';
@@ -3172,6 +3272,438 @@
       showToast(synced ? `Removed & synced position "${name}"` : `Removed position "${name}" locally`);
     }
 
+    /* ================= ADMIN ONLY: BULK CSV USER IMPORT & PREVIEW ================= */
+    function parseCsvText(text) {
+      const clean = String(text || '').replace(/^\uFEFF/, '');
+      const rows = [];
+      let row = [], val = '', inQ = false;
+      for (let i = 0; i < clean.length; i++) {
+        const c = clean[i], n = clean[i + 1];
+        if (inQ) {
+          if (c === '"' && n === '"') { val += '"'; i++; }
+          else if (c === '"') inQ = false;
+          else val += c;
+        } else {
+          if (c === '"') inQ = true;
+          else if (c === ',') { row.push(val); val = ''; }
+          else if (c === '\r' && n === '\n') { row.push(val); rows.push(row); row = []; val = ''; i++; }
+          else if (c === '\n' || c === '\r') { row.push(val); rows.push(row); row = []; val = ''; }
+          else val += c;
+        }
+      }
+      if (val !== '' || row.length > 0) { row.push(val); rows.push(row); }
+      return rows.filter(r => r.some(cell => String(cell || '').trim() !== ''));
+    }
+
+    function normalizeCsvHeader(h) {
+      return String(h || '').trim().toLowerCase().replace(/[\s_\-]+/g, '');
+    }
+
+    function normalizeCsvRole(raw) {
+      const s = String(raw || '').trim().toLowerCase().replace(/[\s_\-]+/g, '');
+      if (!s || s === 'staff' || s === 'user' || s === 'employee') return { ok: true, role: 'Staff', provided: Boolean(s) };
+      if (s === 'linemanager' || s === 'manager' || s === 'lm') return { ok: true, role: 'Line Manager', provided: true };
+      if (s === 'admin' || s === 'administrator') return { ok: true, role: 'Admin', provided: true };
+      return { ok: false, role: '', provided: true };
+    }
+
+    function normalizeCsvDate(raw) {
+      const s = String(raw || '').trim();
+      if (!s) return { ok: true, value: '' };
+      if (parseYmd(s)) return { ok: true, value: s };
+      const ymdSlash = /^(\d{4})[\/.](\d{1,2})[\/.](\d{1,2})$/.exec(s);
+      if (ymdSlash) {
+        const cand = `${ymdSlash[1]}-${String(ymdSlash[2]).padStart(2, '0')}-${String(ymdSlash[3]).padStart(2, '0')}`;
+        if (parseYmd(cand)) return { ok: true, value: cand };
+      }
+      const dmy = /^(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{4})$/.exec(s);
+      if (dmy) {
+        const cand = `${dmy[3]}-${String(dmy[2]).padStart(2, '0')}-${String(dmy[1]).padStart(2, '0')}`;
+        if (parseYmd(cand)) return { ok: true, value: cand };
+      }
+      return { ok: false, value: s };
+    }
+
+    function downloadUsersCsvTemplate() {
+      const session = getSession();
+      if (!session || session.role !== 'Admin') { showToast('Admin permission required'); return; }
+      const rows = [
+        ['name', 'username', 'password', 'role', 'position', 'nrc', 'birthdate', 'startDate', 'endDate'],
+        ['Su Su', 'susu', 'att2026', 'Staff', 'Network Engineer', '12/TAMANA(N)123456', '1997-05-14', '2025-02-01', ''],
+        ['Aung Ko', 'aungko', 'att2026', 'Line Manager', 'Project Lead', '12/BAHANA(N)654321', '1992-11-20', '2023-06-15', '']
+      ];
+      const csv = '\uFEFF' + rows.map(r => r.map(csvCell).join(',')).join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob), a = document.createElement('a');
+      a.href = url; a.download = 'ATT_Users_Import_Template.csv'; a.click();
+      URL.revokeObjectURL(url);
+      showToast('CSV template downloaded');
+    }
+
+    function triggerImportUsersCsv() {
+      const session = getSession();
+      if (!session || session.role !== 'Admin') { showToast('Admin permission required'); return; }
+      const input = byId('importUsersCsvInput');
+      if (input) { input.value = ''; input.click(); }
+    }
+
+    function buildParsedCsvUserRows(rawRows) {
+      const headers = rawRows[0].map(normalizeCsvHeader);
+      const colOf = (...aliases) => {
+        for (const a of aliases) {
+          const idx = headers.indexOf(a);
+          if (idx !== -1) return idx;
+        }
+        return -1;
+      };
+
+      const colMap = {
+        name: colOf('name', 'fullname', 'displayname', 'employee', 'employeename'),
+        username: colOf('username', 'user', 'userid', 'login', 'account'),
+        password: colOf('password', 'pass', 'temporarypassword', 'temppassword', 'pwd'),
+        role: colOf('role', 'permission', 'access', 'portalrole'),
+        position: colOf('position', 'jobtitle', 'title', 'designation'),
+        nrc: colOf('nrc', 'nrcnumber', 'nrcno'),
+        birthdate: colOf('birthdate', 'dob', 'dateofbirth', 'birthday'),
+        startDate: colOf('startdate', 'joineddate', 'joindate', 'hiredate'),
+        endDate: colOf('enddate', 'resigndate', 'exitdate')
+      };
+
+      if (colMap.username === -1 || colMap.name === -1) {
+        return { error: 'CSV header must include at least "name" and "username" columns. Download the CSV Template for the exact format.' };
+      }
+
+      const cell = (r, key) => {
+        const i = colMap[key];
+        return (i >= 0 && r[i] !== undefined) ? String(r[i]).trim() : '';
+      };
+
+      const seen = new Set();
+      const parsed = [];
+      for (let i = 1; i < rawRows.length; i++) {
+        const r = rawRows[i];
+        const rowNum = i + 1;
+        const name = cell(r, 'name');
+        const rawUser = cell(r, 'username');
+        const username = normUser(rawUser);
+        const password = cell(r, 'password');
+        const roleInfo = normalizeCsvRole(cell(r, 'role'));
+        const position = cell(r, 'position');
+        const nrc = cell(r, 'nrc');
+        const birthInfo = normalizeCsvDate(cell(r, 'birthdate'));
+        const startInfo = normalizeCsvDate(cell(r, 'startdate') || cell(r, 'startDate'));
+        const endInfo = normalizeCsvDate(cell(r, 'endDate'));
+
+        const errors = [];
+        if (!username) errors.push('Missing username');
+        else if (/\s/.test(username)) errors.push('Username cannot contain spaces');
+        else if (seen.has(username)) errors.push('Duplicate username in CSV');
+        if (username) seen.add(username);
+
+        if (!roleInfo.ok) errors.push(`Invalid role "${cell(r, 'role')}" (use Staff, Line Manager, or Admin)`);
+        if (!birthInfo.ok) errors.push(`Invalid birthdate "${birthInfo.value}"`);
+        if (!startInfo.ok) errors.push(`Invalid startDate "${startInfo.value}"`);
+        if (!endInfo.ok) errors.push(`Invalid endDate "${endInfo.value}"`);
+        if (startInfo.ok && endInfo.ok && startInfo.value && endInfo.value && endInfo.value < startInfo.value) {
+          errors.push('endDate is before startDate');
+        }
+
+        parsed.push({
+          rowNum,
+          name,
+          username,
+          password,
+          role: roleInfo.ok ? roleInfo.role : 'Staff',
+          roleProvided: roleInfo.provided,
+          position,
+          nrc,
+          birthdate: birthInfo.ok ? birthInfo.value : '',
+          startDate: startInfo.ok ? startInfo.value : '',
+          endDate: endInfo.ok ? endInfo.value : '',
+          errors
+        });
+      }
+
+      return { parsed, error: '' };
+    }
+
+    async function handleImportUsersCsvFile(event) {
+      const session = getSession();
+      if (!session || session.role !== 'Admin') { showToast('Admin permission required'); return; }
+      const file = event && event.target && event.target.files ? event.target.files[0] : null;
+      if (event && event.target) event.target.value = '';
+      if (!file) return;
+
+      const btn = byId('btnOpenImportUsersCsv');
+      if (btn) { btn.disabled = true; btn.textContent = 'Reading CSV...'; }
+      try {
+        const text = await file.text();
+        const rawRows = parseCsvText(text);
+        if (rawRows.length < 2) {
+          showToast('CSV file has no user rows');
+          return;
+        }
+        const res = buildParsedCsvUserRows(rawRows);
+        if (res.error) {
+          showToast(res.error);
+          return;
+        }
+
+        await syncQueue;
+        await pullRemoteOnly();
+
+        pendingCsvImportRows = res.parsed;
+        pendingCsvImportFile = file.name || 'users.csv';
+        if (byId('csvImportFileLabel')) byId('csvImportFileLabel').textContent = pendingCsvImportFile;
+        if (byId('csvImportError')) byId('csvImportError').style.display = 'none';
+        if (byId('csvUpdateExistingToggle')) byId('csvUpdateExistingToggle').checked = false;
+
+        renderCsvImportPreview();
+        byId('csvImportModal').classList.add('open');
+        document.body.classList.add('modal-open');
+      } catch (err) {
+        showToast('Could not read CSV file');
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = 'Import Users CSV'; }
+      }
+    }
+
+    function renderCsvImportPreview() {
+      const session = getSession();
+      if (!session || session.role !== 'Admin') return;
+      const state = loadState();
+      const existingMap = new Map();
+      (state.users || []).forEach(u => existingMap.set(normUser(u.username), u));
+      const existingPosKeys = new Set(getNormalizedPositions(state).map(normPosKey));
+      const allowUpdate = Boolean(byId('csvUpdateExistingToggle') && byId('csvUpdateExistingToggle').checked);
+      const selfKey = normUser(session.username);
+
+      let newCount = 0, updOrExistCount = 0, invalidCount = 0, actionCount = 0;
+      const newPosLabels = new Map();
+
+      const rowsHtml = pendingCsvImportRows.map(item => {
+        const exists = item.username ? existingMap.get(item.username) : null;
+        const isSelf = Boolean(item.username && item.username === selfKey);
+        const errs = item.errors.slice();
+        const notes = [];
+
+        if (!exists) {
+          if (!item.name) errs.push('Missing name');
+          if (!item.password) errs.push('Missing password');
+          else if (item.password.length < 4) errs.push('Password min 4 chars');
+        } else if (allowUpdate && !isSelf && item.password && item.password.length < 4) {
+          errs.push('Password min 4 chars');
+        }
+
+        let badgeHtml = '';
+        if (errs.length > 0) {
+          invalidCount++;
+          badgeHtml = '<span class="status-pill pill-rejected">Invalid</span>';
+        } else if (!exists) {
+          newCount++;
+          actionCount++;
+          badgeHtml = '<span class="status-pill pill-ok">New</span>';
+          if (item.position && !existingPosKeys.has(normPosKey(item.position))) {
+            newPosLabels.set(normPosKey(item.position), item.position);
+          }
+        } else if (allowUpdate) {
+          updOrExistCount++;
+          actionCount++;
+          badgeHtml = '<span class="status-pill pill-remote">Update</span>';
+          if (isSelf) notes.push('<div class="csv-warn-note">Active Admin: role &amp; password unchanged</div>');
+          if (item.position && !existingPosKeys.has(normPosKey(item.position))) {
+            newPosLabels.set(normPosKey(item.position), item.position);
+          }
+        } else {
+          updOrExistCount++;
+          badgeHtml = '<span class="status-pill pill-offline">Exists</span>';
+          notes.push('<div class="csv-note-small">Skipped (username already exists)</div>');
+        }
+
+        const pwCell = item.password
+          ? (isSelf && exists ? '<span class="muted">Protected</span>' : '••••••')
+          : (exists ? '<span class="muted">(kept)</span>' : '<span class="csv-err-note">Missing</span>');
+
+        const errHtml = errs.map(e => `<div class="csv-err-note">${escapeHtml(e)}</div>`).join('');
+        const dispName = item.name || (exists ? exists.name : '—');
+        const dispRole = item.roleProvided || !exists ? item.role : exists.role;
+        const dispPos = item.position ? `<div class="csv-note-small">${escapeHtml(item.position)}</div>` : '';
+        const metaExtra = [item.nrc, item.startDate ? `Start: ${item.startDate}` : ''].filter(Boolean).join(' • ');
+
+        return `<tr>
+          <td>${item.rowNum}</td>
+          <td>
+            <strong>${escapeHtml(dispName)}</strong>
+            <div class="csv-note-small">@${escapeHtml(item.username || '—')}</div>
+            ${metaExtra ? `<div class="csv-note-small">${escapeHtml(metaExtra)}</div>` : ''}
+          </td>
+          <td>${escapeHtml(dispRole)}${dispPos}</td>
+          <td>${pwCell}</td>
+          <td>${badgeHtml}${errHtml}${notes.join('')}</td>
+        </tr>`;
+      }).join('');
+
+      if (byId('csvPreviewTbody')) {
+        byId('csvPreviewTbody').innerHTML = rowsHtml || '<tr><td colspan="5" style="text-align:center;color:var(--muted);padding:18px;">No rows found.</td></tr>';
+      }
+      if (byId('csvSumNew')) byId('csvSumNew').textContent = String(newCount);
+      if (byId('csvSumUpdate')) byId('csvSumUpdate').textContent = String(updOrExistCount);
+      if (byId('csvSumUpdateLbl')) byId('csvSumUpdateLbl').textContent = allowUpdate ? 'Will Update' : 'Existing (Skip)';
+      if (byId('csvSumInvalid')) byId('csvSumInvalid').textContent = String(invalidCount);
+
+      const posHint = byId('csvNewPositionsHint');
+      if (posHint) {
+        if (newPosLabels.size > 0) {
+          posHint.textContent = `New positions to auto-add & sync: ${Array.from(newPosLabels.values()).join(', ')}`;
+          posHint.style.display = 'block';
+        } else {
+          posHint.style.display = 'none';
+        }
+      }
+
+      const btn = byId('btnConfirmCsvImport');
+      if (btn) {
+        btn.disabled = actionCount === 0;
+        btn.textContent = actionCount === 0
+          ? 'Nothing to Import'
+          : (allowUpdate && updOrExistCount > 0
+              ? `Apply ${actionCount} Change${actionCount === 1 ? '' : 's'}`
+              : `Import ${newCount} User${newCount === 1 ? '' : 's'}`);
+      }
+    }
+
+    function closeCsvImportModal() {
+      pendingCsvImportRows = [];
+      pendingCsvImportFile = '';
+      if (byId('csvImportModal')) byId('csvImportModal').classList.remove('open');
+      if (byId('csvImportError')) byId('csvImportError').style.display = 'none';
+      if (byId('csvUpdateExistingToggle')) byId('csvUpdateExistingToggle').checked = false;
+      const otherOpen = ['staffInfoModal', 'resetPwModal', 'annivCelebrationModal'].some(id => byId(id) && byId(id).classList.contains('open'));
+      if (!otherOpen) document.body.classList.remove('modal-open');
+    }
+
+    async function confirmImportUsersCsv() {
+      const session = getSession();
+      if (!session || session.role !== 'Admin') { showToast('Admin permission required'); return; }
+      if (!pendingCsvImportRows.length) { closeCsvImportModal(); return; }
+
+      const allowUpdate = Boolean(byId('csvUpdateExistingToggle') && byId('csvUpdateExistingToggle').checked);
+      const btn = byId('btnConfirmCsvImport');
+      const errEl = byId('csvImportError');
+      if (errEl) errEl.style.display = 'none';
+      if (btn) { btn.disabled = true; btn.textContent = 'Importing & Syncing...'; }
+
+      await syncQueue;
+      await pullRemoteOnly();
+
+      const state = loadState();
+      const nowTs = Date.now();
+      const selfKey = normUser(session.username);
+      let added = 0, updated = 0, addedPositions = 0;
+
+      if (!Array.isArray(state.deletedUsers)) state.deletedUsers = [];
+      if (!state.deletedUserTimes || typeof state.deletedUserTimes !== 'object') state.deletedUserTimes = {};
+
+      const ensurePosition = (posName, ts) => {
+        const clean = String(posName || '').trim();
+        if (!clean) return;
+        const nk = normPosKey(clean);
+        const existingPos = getNormalizedPositions(state);
+        if (!existingPos.some(p => normPosKey(p) === nk)) {
+          state.settings.customPositions = existingPos.concat([clean]);
+          addedPositions++;
+        }
+        state.settings.positionAddedTimes[nk] = Math.max(Number(state.settings.positionAddedTimes[nk] || 0), ts);
+        if (state.settings.deletedPositionTimes && state.settings.deletedPositionTimes[nk]) {
+          delete state.settings.deletedPositionTimes[nk];
+        }
+      };
+
+      pendingCsvImportRows.forEach(item => {
+        if (item.errors.length > 0 || !item.username) return;
+        const idx = findUserIndex(state.users, item.username);
+        const isSelf = item.username === selfKey;
+
+        if (idx === -1) {
+          if (!item.name || !item.password || item.password.length < 4) return;
+          const prevDelTs = Number(state.deletedUserTimes[item.username] || 0);
+          const createTs = Math.max(nowTs, prevDelTs + 1000);
+          state.users.push({
+            username: item.username,
+            password: item.password,
+            name: item.name,
+            role: item.role || 'Staff',
+            position: item.position || '',
+            nrc: item.nrc || '',
+            birthdate: item.birthdate || '',
+            startDate: item.startDate || '',
+            endDate: item.endDate || '',
+            photo: '',
+            createdAt: createTs,
+            profileUpdatedAt: createTs,
+            passwordUpdatedAt: createTs,
+            passUpdatedAt: createTs,
+            roleUpdatedAt: createTs
+          });
+          state.deletedUsers = state.deletedUsers.filter(u => normUser(u) !== item.username);
+          if (state.deletedUserTimes[item.username]) delete state.deletedUserTimes[item.username];
+          if (item.position) ensurePosition(item.position, createTs);
+          added++;
+        } else if (allowUpdate) {
+          const target = state.users[idx];
+          if (!isSelf && item.password && item.password.length < 4) return;
+          let profChanged = false;
+          ['name', 'position', 'nrc', 'birthdate', 'startDate', 'endDate'].forEach(field => {
+            if (item[field]) {
+              target[field] = item[field];
+              profChanged = true;
+            }
+          });
+          if (profChanged) target.profileUpdatedAt = nowTs;
+          if (!isSelf) {
+            if (item.roleProvided) {
+              target.role = item.role;
+              target.roleUpdatedAt = nowTs;
+            }
+            if (item.password) {
+              target.password = item.password;
+              target.passwordUpdatedAt = nowTs;
+              target.passUpdatedAt = nowTs;
+            }
+          } else {
+            session.name = target.name;
+            session.position = target.position || '';
+            setSession(session);
+          }
+          if (item.position) ensurePosition(item.position, nowTs);
+          updated++;
+        }
+      });
+
+      if (added === 0 && updated === 0) {
+        if (errEl) {
+          errEl.textContent = 'No valid new or updatable user rows to import.';
+          errEl.style.display = 'block';
+        }
+        if (btn) { btn.disabled = false; btn.textContent = 'Import Users'; }
+        return;
+      }
+
+      if (addedPositions > 0) state.settings.updatedAt = nowTs;
+      saveState(state);
+      closeCsvImportModal();
+      render();
+
+      const synced = await syncNow(false);
+      const summaryParts = [];
+      if (added > 0) summaryParts.push(`${added} added`);
+      if (updated > 0) summaryParts.push(`${updated} updated`);
+      if (addedPositions > 0) summaryParts.push(`${addedPositions} new position${addedPositions === 1 ? '' : 's'}`);
+      showToast(synced
+        ? `CSV import complete (${summaryParts.join(', ')}) & synced`
+        : `Imported locally (${summaryParts.join(', ')}) — check sync!`);
+    }
+
     /* ================= STAFF INFO MODAL ================= */
     function openStaffInfoModal(encUser, event) {
       if (event && event.target && event.target.closest('a')) return;
@@ -3240,7 +3772,7 @@
 
     function closeStaffInfoModal() {
       if (byId('staffInfoModal')) byId('staffInfoModal').classList.remove('open');
-      const otherOpen = ['resetPwModal', 'annivCelebrationModal'].some(id => byId(id) && byId(id).classList.contains('open'));
+      const otherOpen = ['resetPwModal', 'annivCelebrationModal', 'csvImportModal'].some(id => byId(id) && byId(id).classList.contains('open'));
       if (!otherOpen) document.body.classList.remove('modal-open');
     }
 
@@ -3272,7 +3804,7 @@
     function closeResetPwModal() {
       activeResetPwUser = '';
       if (byId('resetPwModal')) byId('resetPwModal').classList.remove('open');
-      const otherOpen = ['staffInfoModal', 'annivCelebrationModal'].some(id => byId(id) && byId(id).classList.contains('open'));
+      const otherOpen = ['staffInfoModal', 'annivCelebrationModal', 'csvImportModal'].some(id => byId(id) && byId(id).classList.contains('open'));
       if (!otherOpen) document.body.classList.remove('modal-open');
     }
 
@@ -3309,8 +3841,10 @@
       }
 
       const targetName = state.users[idx].name;
+      const nowTs = Date.now();
       state.users[idx].password = pw1;
-      state.users[idx].passwordUpdatedAt = Date.now();
+      state.users[idx].passwordUpdatedAt = nowTs;
+      state.users[idx].passUpdatedAt = nowTs;
       saveState(state);
 
       const synced = await syncNow(false);
@@ -3375,7 +3909,7 @@
       state.users.push({
         username, password, name, role, position,
         nrc: '', birthdate: '', startDate: '', endDate: '', photo: '',
-        createdAt: createTs, profileUpdatedAt: createTs, passwordUpdatedAt: createTs, roleUpdatedAt: createTs
+        createdAt: createTs, profileUpdatedAt: createTs, passwordUpdatedAt: createTs, passUpdatedAt: createTs, roleUpdatedAt: createTs
       });
       state.deletedUsers = (state.deletedUsers || []).filter(u => normUser(u) !== username);
       if (state.deletedUserTimes && state.deletedUserTimes[username]) {
@@ -3526,6 +4060,7 @@
       if (byId('dataMgmtCard')) byId('dataMgmtCard').style.display = isAdmin ? 'flex' : 'none';
       if (byId('adminSettingsCard')) byId('adminSettingsCard').style.display = isAdmin ? 'block' : 'none';
       if (byId('adminUsersCard')) byId('adminUsersCard').style.display = isAdmin ? 'block' : 'none';
+      if (byId('csvImportBox')) byId('csvImportBox').style.display = isAdmin ? 'block' : 'none';
       if (byId('resetDemoBtn')) byId('resetDemoBtn').style.display = isAdmin ? 'inline-flex' : 'none';
       if (byId('historyExportBtn')) byId('historyExportBtn').style.display = isApprover ? 'inline-flex' : 'none';
 
@@ -3932,6 +4467,7 @@
         }
         closeStaffInfoModal();
         closeResetPwModal();
+        closeCsvImportModal();
       }
     });
 
@@ -3956,3 +4492,4 @@
   </script>
 </body>
 </html>
+  
