@@ -1,4 +1,6 @@
-window.ATT_CONFIG = {
-  syncEndpoint: 'https://script.google.com/macros/s/AKfycbxvuqvnPiUhCJ3opx2EkzumLiNOcReX8IZ2yWfSXXwKld2RaAZ2Xo5Pze6KP_jCeT3U/exec',
-  syncRoom: 'att-yangon-2026'
-};
+// ATT Office Attendance Portal — Public Config (v2)
+// Never place secrets, SHEET_ID, PEPPER, or admin emails in this file.
+window.ATT_CONFIG = Object.freeze({
+  API_URL: "https://script.google.com/macros/s/AKfycby-0qhw9HuGdcuiJw5yWFXSs7iW3eu3-dEXBOsL5CmgBwd9yMkGKbAh1iuufzsrU5tw/exec",
+  APP_VERSION: "2.0.0"
+});
